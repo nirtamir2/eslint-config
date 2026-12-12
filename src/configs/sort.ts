@@ -73,6 +73,10 @@ export async function sortPackageJson(): Promise<Array<TypedFlatConfigItem>> {
             pathPattern: "^$",
           },
           {
+            order: ["cpu", "os", "libc", "runtime", "packageManager"],
+            pathPattern: "^devEngines$",
+          },
+          {
             order: { type: "asc" },
             pathPattern:
               "^(?:dev|peer|optional|bundled)?[Dd]ependencies(Meta)?$",
