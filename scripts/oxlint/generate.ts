@@ -113,6 +113,7 @@ interface MigrateSourceOptions {
 }
 
 interface RootSourceUnitOptions {
+  adaptations?: Array<string>;
   jsPlugins?: boolean;
   preserveDisabledRules?: boolean;
 }
@@ -504,6 +505,7 @@ async function generateRootVariant(
     compatibility: variantCompatibility(config, reporter, {
       jsPlugins: true,
       recoveredRules,
+      adaptations: sourceUnits.flatMap((unit) => unit[2]?.adaptations ?? []),
       sources: sourceUnits.map(([name]) => name),
     }),
     config,
@@ -743,6 +745,12 @@ function selectI18nJavaScriptSource(
   return [recommended];
 }
 
+const typeScriptPeerLimitation =
+  "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment.";
+const newerTypeScriptRules = new Set([
+  "@typescript-eslint/no-unsafe-class-instance-assignment",
+]);
+
 async function generateTypeScriptVariant(options: {
   erasableOnly: boolean;
   type: "app" | "lib";
@@ -755,8 +763,14 @@ async function generateTypeScriptVariant(options: {
   const incompatiblePlugins = typeAware
     ? ["expect-type", "eslint-plugin-sort-destructure-keys-typescript"]
     : ["expect-type"];
+  const source = await typescript({
+    erasableOnly,
+    ...(typeAware && { tsconfigPath: "tsconfig.json" }),
+    type,
+  });
   return await generateFragment({
     adaptations: [
+      ...(typeAware ? [typeScriptPeerLimitation] : []),
       typeAware
         ? "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint."
         : "eslint-plugin-expect-type is omitted because it depends on unsupported TypeScript parser services.",
@@ -772,11 +786,7 @@ async function generateTypeScriptVariant(options: {
     defaultRuleFiles: [GLOB_TS, GLOB_TSX],
     jsPlugins: true,
     source: omitSourcePlugins(
-      await typescript({
-        erasableOnly,
-        ...(typeAware && { tsconfigPath: "tsconfig.json" }),
-        type,
-      }),
+      omitSourceRules(source, newerTypeScriptRules),
       incompatiblePlugins,
     ),
     sourceName: "typescript",
@@ -792,8 +802,16 @@ async function generateTypeAwareCustomScopeVariant(options: {
   fragment: GeneratedFragmentData;
 }> {
   const { erasableOnly, type } = options;
+  const source = await typescript({
+    erasableOnly,
+    filesTypeAware: [typeAwareFilesPlaceholder],
+    ignoresTypeAware: [typeAwareExcludesPlaceholder],
+    tsconfigPath: "tsconfig.json",
+    type,
+  });
   return await generateFragment({
     adaptations: [
+      typeScriptPeerLimitation,
       "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint.",
     ],
     aliasedFallbacks: [
@@ -806,16 +824,10 @@ async function generateTypeAwareCustomScopeVariant(options: {
     ],
     defaultRuleFiles: [GLOB_TS, GLOB_TSX],
     jsPlugins: true,
-    source: omitSourcePlugins(
-      await typescript({
-        erasableOnly,
-        filesTypeAware: [typeAwareFilesPlaceholder],
-        ignoresTypeAware: [typeAwareExcludesPlaceholder],
-        tsconfigPath: "tsconfig.json",
-        type,
-      }),
-      ["expect-type", "eslint-plugin-sort-destructure-keys-typescript"],
-    ),
+    source: omitSourcePlugins(omitSourceRules(source, newerTypeScriptRules), [
+      "expect-type",
+      "eslint-plugin-sort-destructure-keys-typescript",
+    ]),
     sourceName: "typescript.typeAwareCustomScope",
     typeAware: true,
   });
@@ -1144,7 +1156,18 @@ async function generateData(): Promise<GeneratedData> {
   });
   variants["solid.reactDisables"] = solidReactDisables.compatibility;
   const storybookFragment = await generateRootVariant([
-    ["storybook", await storybook()],
+    [
+      "storybook",
+      omitSourceRules(
+        await storybook(),
+        new Set(["storybook/static-csf-properties"]),
+      ),
+      {
+        adaptations: [
+          "storybook/static-csf-properties requires a newer plugin than the supported Storybook 10.6.6 minimum.",
+        ],
+      },
+    ],
   ]);
   variants.storybook = storybookFragment.compatibility;
   const stylisticBaselineSource = await stylistic({
@@ -1585,7 +1608,16 @@ async function generateData(): Promise<GeneratedData> {
   const tail = await generateRootVariant(
     [
       ["default-import-name", await defaultImportName()],
-      ["prettier", await prettier(), { jsPlugins: false }],
+      [
+        "prettier",
+        omitSourcePlugins(await prettier(), ["vitest", "@vitest"]),
+        {
+          jsPlugins: false,
+          adaptations: [
+            "Prettier disables Vitest padding rules unavailable in Oxlint 1.93.",
+          ],
+        },
+      ],
       ["disables", await disables()],
     ],
     (config) => config,

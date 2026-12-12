@@ -1,6 +1,6 @@
+import { ESLint } from "eslint";
 import fs from "node:fs/promises";
 import { resolve } from "node:path";
-import { ESLint } from "eslint";
 import { describe, expect, it } from "vitest";
 import { nirtamir2 } from "../src";
 
@@ -45,10 +45,10 @@ describe("react a11y rules", () => {
       eslint.calculateConfigForFile("component.tsx"),
     ]);
 
-    expect(jsxConfig.rules).toHaveProperty("jsx-a11y/alt-text");
-    expect(jsxConfig.rules).toHaveProperty("jsx-a11y/aria-props");
-    expect(tsxConfig.rules).toHaveProperty("jsx-a11y/alt-text");
-    expect(tsxConfig.rules).toHaveProperty("jsx-a11y/aria-props");
+    expect(jsxConfig?.rules).toHaveProperty("jsx-a11y/alt-text");
+    expect(jsxConfig?.rules).toHaveProperty("jsx-a11y/aria-props");
+    expect(tsxConfig?.rules).toHaveProperty("jsx-a11y/alt-text");
+    expect(tsxConfig?.rules).toHaveProperty("jsx-a11y/aria-props");
   });
 
   it.each([
@@ -78,7 +78,9 @@ describe("react a11y rules", () => {
       const code = await readFixture(fixturePath);
       const fixtureFullPath = resolve("fixtures", fixturePath);
 
-      const [result] = await eslint.lintText(code, { filePath: fixtureFullPath });
+      const [result] = await eslint.lintText(code, {
+        filePath: fixtureFullPath,
+      });
       const ruleIds = result.messages.map((message) => message.ruleId);
 
       expect(ruleIds).toContain("jsx-a11y/alt-text");
@@ -94,7 +96,8 @@ describe("react a11y rules", () => {
       },
     });
     const configs = await eslint.calculateConfigForFile("component.tsx");
-    const reactRefreshRule = configs.rules["react-refresh/only-export-components"];
+    const reactRefreshRule =
+      configs?.rules?.["react-refresh/only-export-components"];
 
     expect(reactRefreshRule).toEqual([0]);
   });

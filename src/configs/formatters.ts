@@ -40,7 +40,8 @@ function mergePrettierOptions<
 }
 
 export async function formatters(
-  options: OptionsFormatters | true = {},
+  // eslint-disable-next-line unicorn/prefer-options-parameter -- Preserve the public call signature.
+  options: OptionsFormatters | true = {}, // oxlint-disable-line eslint-unicorn/prefer-options-parameter
   stylistic: StylisticConfig = {},
 ): Promise<Array<TypedFlatConfigItem>> {
   if (options === true) {

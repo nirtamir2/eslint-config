@@ -46,9 +46,14 @@ describe("oxlint artifact generation", () => {
       "src/generated/oxlint/fragments.ts",
       "src/generated/oxlint/index.ts",
     ]);
-    expect(first.get("src/generated/oxlint/fragments.ts")).not.toMatch(
-      /[!+?*@]\(/u,
+    const fragments = first.get("src/generated/oxlint/fragments.ts");
+    // Unknown rules fail config loading even if their severity is off.
+    expect(fragments).not.toContain("vitest/padding-around-");
+    expect(fragments).not.toContain(
+      "typescript/no-unsafe-class-instance-assignment",
     );
+    expect(fragments).not.toContain("storybook/static-csf-properties");
+    expect(fragments).not.toMatch(/[!+?*@]\(/u);
   });
 
   it("records only generator toolchain versions and frozen React detection", async () => {

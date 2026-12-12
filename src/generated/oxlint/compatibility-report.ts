@@ -112,7 +112,7 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
     "base.default": {
       "adaptations": [],
       "jsPlugins": true,
-      "migratedRuleCount": 459,
+      "migratedRuleCount": 460,
       "skippedRules": {
         "js-plugins": [],
         "not-implemented": [
@@ -145,7 +145,7 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
     "base.editor": {
       "adaptations": [],
       "jsPlugins": true,
-      "migratedRuleCount": 459,
+      "migratedRuleCount": 460,
       "skippedRules": {
         "js-plugins": [],
         "not-implemented": [
@@ -178,7 +178,7 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
     "base.suffix": {
       "adaptations": [],
       "jsPlugins": true,
-      "migratedRuleCount": 338,
+      "migratedRuleCount": 339,
       "skippedRules": {
         "js-plugins": [],
         "not-implemented": [],
@@ -716,7 +716,9 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
       "withNursery": true
     },
     "storybook": {
-      "adaptations": [],
+      "adaptations": [
+        "storybook/static-csf-properties requires a newer plugin than the supported Storybook 10.6.6 minimum."
+      ],
       "jsPlugins": true,
       "migratedRuleCount": 32,
       "skippedRules": {
@@ -729,14 +731,14 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
       "sources": [
         "storybook"
       ],
-      "status": "supported",
+      "status": "partial",
       "warnings": [],
       "withNursery": true
     },
     "stylistic": {
       "adaptations": [],
       "jsPlugins": true,
-      "migratedRuleCount": 71,
+      "migratedRuleCount": 70,
       "skippedRules": {
         "js-plugins": [],
         "not-implemented": [],
@@ -790,7 +792,7 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
     "stylistic.experimental": {
       "adaptations": [],
       "jsPlugins": true,
-      "migratedRuleCount": 14,
+      "migratedRuleCount": 5,
       "skippedRules": {
         "js-plugins": [],
         "not-implemented": [],
@@ -844,7 +846,7 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
     "stylistic.lessOpinionated": {
       "adaptations": [],
       "jsPlugins": true,
-      "migratedRuleCount": 69,
+      "migratedRuleCount": 68,
       "skippedRules": {
         "js-plugins": [],
         "not-implemented": [],
@@ -862,7 +864,7 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
     "stylistic.lessOpinionated.noJsx": {
       "adaptations": [],
       "jsPlugins": true,
-      "migratedRuleCount": 55,
+      "migratedRuleCount": 54,
       "skippedRules": {
         "js-plugins": [],
         "not-implemented": [],
@@ -880,7 +882,7 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
     "stylistic.noJsx": {
       "adaptations": [],
       "jsPlugins": true,
-      "migratedRuleCount": 57,
+      "migratedRuleCount": 56,
       "skippedRules": {
         "js-plugins": [],
         "not-implemented": [],
@@ -950,13 +952,25 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
       "withNursery": true
     },
     "tail": {
-      "adaptations": [],
+      "adaptations": [
+        "Prettier disables Vitest padding rules unavailable in Oxlint 1.93."
+      ],
       "jsPlugins": true,
       "migratedRuleCount": 25,
       "skippedRules": {
         "js-plugins": [
           "@babel/object-curly-spacing",
           "@babel/semi",
+          "@html-eslint/attrs-newline",
+          "@html-eslint/class-spacing",
+          "@html-eslint/element-newline",
+          "@html-eslint/indent",
+          "@html-eslint/no-extra-spacing-attrs",
+          "@html-eslint/no-extra-spacing-tags",
+          "@html-eslint/no-extra-spacing-text",
+          "@html-eslint/no-multiple-empty-lines",
+          "@html-eslint/no-trailing-spaces",
+          "@html-eslint/quotes",
           "@stylistic/array-bracket-newline",
           "@stylistic/array-bracket-spacing",
           "@stylistic/array-element-newline",
@@ -968,6 +982,7 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
           "@stylistic/comma-spacing",
           "@stylistic/comma-style",
           "@stylistic/computed-property-spacing",
+          "@stylistic/curly-newline",
           "@stylistic/dot-location",
           "@stylistic/eol-last",
           "@stylistic/func-call-spacing",
@@ -1069,10 +1084,16 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
           "@stylistic/jsx/jsx-indent",
           "@stylistic/jsx/jsx-indent-props",
           "@stylistic/jsx/jsx-max-props-per-line",
+          "@stylistic/jsx/jsx-newline",
+          "@stylistic/jsx/jsx-one-expression-per-line",
+          "@stylistic/jsx/jsx-props-no-multi-spaces",
+          "@stylistic/jsx/jsx-tag-spacing",
+          "@stylistic/jsx/jsx-wrap-multilines",
           "@stylistic/key-spacing",
           "@stylistic/keyword-spacing",
           "@stylistic/linebreak-style",
           "@stylistic/lines-around-comment",
+          "@stylistic/list-style",
           "@stylistic/max-len",
           "@stylistic/max-statements-per-line",
           "@stylistic/member-delimiter-style",
@@ -1097,6 +1118,10 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
           "@stylistic/one-var-declaration-per-line",
           "@stylistic/operator-linebreak",
           "@stylistic/padded-blocks",
+          "@stylistic/plus/curly-newline",
+          "@stylistic/plus/indent-binary-ops",
+          "@stylistic/plus/type-generic-spacing",
+          "@stylistic/plus/type-named-tuple-spacing",
           "@stylistic/quote-props",
           "@stylistic/quotes",
           "@stylistic/rest-spread-spacing",
@@ -1151,6 +1176,27 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
           "flowtype/space-before-generic-bracket",
           "flowtype/space-before-type-colon",
           "flowtype/union-intersection-spacing",
+          "ft-flow/boolean-style",
+          "ft-flow/delimiter-dangle",
+          "ft-flow/generic-spacing",
+          "ft-flow/object-type-curly-spacing",
+          "ft-flow/object-type-delimiter",
+          "ft-flow/quotes",
+          "ft-flow/semi",
+          "ft-flow/space-after-type-colon",
+          "ft-flow/space-before-generic-bracket",
+          "ft-flow/space-before-type-colon",
+          "ft-flow/union-intersection-spacing",
+          "html/attrs-newline",
+          "html/class-spacing",
+          "html/element-newline",
+          "html/indent",
+          "html/no-extra-spacing-attrs",
+          "html/no-extra-spacing-tags",
+          "html/no-extra-spacing-text",
+          "html/no-multiple-empty-lines",
+          "html/no-trailing-spaces",
+          "html/quotes",
           "standard/array-bracket-even-spacing",
           "standard/computed-property-even-spacing",
           "standard/object-curly-even-spacing"
@@ -1577,6 +1623,7 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
     },
     "typescript.app.typeAware": {
       "adaptations": [
+        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment.",
         "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint."
       ],
       "jsPlugins": true,
@@ -1604,6 +1651,7 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
     },
     "typescript.app.typeAware.customScope": {
       "adaptations": [
+        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment.",
         "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint."
       ],
       "jsPlugins": true,
@@ -1631,6 +1679,7 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
     },
     "typescript.app.typeAware.customScope.nonErasable": {
       "adaptations": [
+        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment.",
         "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint."
       ],
       "jsPlugins": true,
@@ -1658,6 +1707,7 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
     },
     "typescript.app.typeAware.nonErasable": {
       "adaptations": [
+        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment.",
         "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint."
       ],
       "jsPlugins": true,
@@ -1863,6 +1913,7 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
     },
     "typescript.lib.typeAware": {
       "adaptations": [
+        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment.",
         "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint."
       ],
       "jsPlugins": true,
@@ -1890,6 +1941,7 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
     },
     "typescript.lib.typeAware.customScope": {
       "adaptations": [
+        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment.",
         "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint."
       ],
       "jsPlugins": true,
@@ -1917,6 +1969,7 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
     },
     "typescript.lib.typeAware.customScope.nonErasable": {
       "adaptations": [
+        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment.",
         "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint."
       ],
       "jsPlugins": true,
@@ -1944,6 +1997,7 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
     },
     "typescript.lib.typeAware.nonErasable": {
       "adaptations": [
+        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment.",
         "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint."
       ],
       "jsPlugins": true,
@@ -1972,7 +2026,7 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
     "unicorn.allRecommended": {
       "adaptations": [],
       "jsPlugins": true,
-      "migratedRuleCount": 379,
+      "migratedRuleCount": 382,
       "skippedRules": {
         "js-plugins": [],
         "not-implemented": [],
@@ -2531,7 +2585,7 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
     }
   },
   "versions": {
-    "migrate": "1.93.0",
-    "oxlint": "1.93.0"
+    "migrate": "1.97.0",
+    "oxlint": "1.97.0"
   }
 };
