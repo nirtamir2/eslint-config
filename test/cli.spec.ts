@@ -11,7 +11,6 @@ const genPath = fileURLToPath(
 );
 
 function randomString() {
-  // eslint-disable-next-line sonarjs/pseudo-random
   return Math.random().toString(36).slice(2);
 }
 

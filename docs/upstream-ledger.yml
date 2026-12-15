@@ -138,7 +138,135 @@ backfill:
         review the full consumer rule delta.
 
 continuous:
-  reviewed_through: 5ada54fd1f6527b012203c9694212eb8fa11bc82
-  decisions: []
-  # Use the same decision shape as backfill. The cursor may advance only when
-  # every preceding upstream commit after the previous cursor is recorded.
+  # The separate 0.5 review compared through bb20136 but did not populate this
+  # ledger. Record its devEngines correction separately from the contiguous
+  # prefix. Resume at 55ed64b and skip the already recorded fe394dc.
+  reviewed_through: df4d896ed9b493ca0562fdf2c8c0fcd92fd16f6e
+  decisions:
+    - upstream_commits:
+        - 8517e57bba152ac02ee09af9471985ddb456b0e8
+      disposition: skip
+      priority: low
+      summary: Recommend format on save in Zed
+      rationale: >-
+        Editor preferences are outside the shared configuration.
+      reviewed_at: 2026-12-12
+      draft_pr: null
+      follow_up: null
+
+    - upstream_commits:
+        - 9ff1e116011cd71e1278bff7352043dae9d08ac0
+        - 8f146b305da79968e178abcde46ed9fba18a7caf
+        - de152ed6c523347fa4c2967777cbab6e0ff297b0
+        - 4e17083ff0e325eb9dfec7b887658c01d72d061f
+        - 33a41b4d58a9cc754d52f4eb2b6767899310d69a
+      disposition: superseded
+      priority: low
+      summary: Refresh plugins and development tooling
+      rationale: >-
+        The 0.5 upgrade already covered these versions and enabled export-alias
+        validation. Keep the tested Astro peer contract and the execa fixture
+        runner with its explicit status and fatal-error checks.
+      reviewed_at: 2026-12-12
+      draft_pr: null
+      follow_up: null
+
+    - upstream_commits:
+        - 09680e45d34d91e8715ce87627e02ba329d326a0
+      disposition: superseded
+      priority: low
+      summary: Sort scripts-info after scripts
+      rationale: >-
+        The package sorter already places these keys together.
+      reviewed_at: 2026-12-12
+      draft_pr: null
+      follow_up: null
+
+    - upstream_commits:
+        - 386531f48c8e7c12d68a498ade62da4bf6d6bdfc
+        - 56bf756a1757aea50bea885c6859a21ca5210a63
+        - c058aa0cf9569eb0de68e95efdd66c750c971d6e
+        - 8808d4ef652f2a87d0b387c6a5765c037cd4a3fd
+        - 0870a3a73066aea9a1586672d779a4608b3375c7
+        - df4d896ed9b493ca0562fdf2c8c0fcd92fd16f6e
+      disposition: skip
+      priority: low
+      summary: Upstream release versions
+      rationale: >-
+        The fork maintains its own release sequence.
+      reviewed_at: 2026-12-12
+      draft_pr: null
+      follow_up: null
+
+    - upstream_commits:
+        - 016425f22e3da6de39922a4e7b9c7bcd99c8bf83
+      disposition: skip
+      priority: low
+      summary: Move erasable-syntax-only to optional peers
+      rationale: >-
+        The fork enables this plugin by default and bundles it for standalone
+        Oxlint consumers.
+      reviewed_at: 2026-12-12
+      draft_pr: null
+      follow_up: null
+
+    - upstream_commits:
+        - 9526c8d09b092804d8d4a680fe2f960290a7bdfb
+      disposition: superseded
+      priority: low
+      summary: Enforce minimumReleaseAgeExcludePrune
+      rationale: >-
+        The pnpm settings rule and workspace already enable pruning.
+      reviewed_at: 2026-12-12
+      draft_pr: null
+      follow_up: null
+
+    - upstream_commits:
+        - aa64d594d744902d57c885743cc7ca44d3976c0c
+      disposition: skip
+      priority: low
+      summary: Regroup pnpm workspace keys
+      rationale: >-
+        Retain the established ordering to avoid rewriting consumer workspaces
+        for a formatting preference.
+      reviewed_at: 2026-12-12
+      draft_pr: null
+      follow_up: null
+
+    - upstream_commits:
+        - ab4004a34932cc2b7208d324a5512a3b4c10d826
+      disposition: defer
+      priority: low
+      summary: Enforce blank lines in pnpm workspaces
+      rationale: >-
+        This also changes YAML formatting and requires propagating stylistic
+        options through the factory.
+      reviewed_at: 2026-12-12
+      draft_pr: null
+      follow_up: Test YAML with stylistic disabled before adopting the workspace rule.
+
+    - upstream_commits:
+        - f6906f6b0c68a756bed2eb4bbd42358cf6ec4c55
+        - a213d4e9abd9945c7ee0408aeafdca34abdaf9c6
+      disposition: defer
+      priority: low
+      summary: Add antislop and compose its plugins
+      rationale: >-
+        The new policy and plugin registration overlap with the existing
+        SonarJS configuration and need an Oxlint compatibility design.
+      reviewed_at: 2026-12-12
+      draft_pr: null
+      follow_up: Decide on an opt-in API and test plugin composition in both factories.
+
+    - upstream_commits:
+        - fe394dc3a8060460ee2d66f156ca8a12ee71bbb1
+      disposition: adapt
+      priority: medium
+      summary: Complete devEngines sorting inside package.json
+      rationale: >-
+        The 0.5 review recorded adoption, but only the top-level position was
+        present. Add the nested key order and test autofix with the existing
+        JSONC parser and package sorter.
+      reviewed_at: 2026-12-12
+      draft_pr: null
+      follow_up: null

@@ -621,6 +621,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
         "sonarjs/jsx-no-leaked-render": "error",
         "sonarjs/label-position": "error",
         "sonarjs/link-with-target-blank": "error",
+        "sonarjs/links-identical-texts-different-targets": "error",
         "sonarjs/max-lines": "off",
         "sonarjs/max-lines-per-function": "off",
         "sonarjs/max-switch-cases": "error",
@@ -660,7 +661,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
         "sonarjs/no-empty-collection": "error",
         "sonarjs/no-empty-group": "error",
         "sonarjs/no-empty-parameterized-test-dataset": "error",
-        "sonarjs/no-empty-test-file": "error",
+        "sonarjs/no-empty-test-file": "off",
         "sonarjs/no-empty-test-title": "error",
         "sonarjs/no-equals-in-for-termination": "error",
         "sonarjs/no-exclusive-tests": "error",
@@ -1396,6 +1397,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
         "sonarjs/jsx-no-leaked-render": "error",
         "sonarjs/label-position": "error",
         "sonarjs/link-with-target-blank": "error",
+        "sonarjs/links-identical-texts-different-targets": "error",
         "sonarjs/max-lines": "off",
         "sonarjs/max-lines-per-function": "off",
         "sonarjs/max-switch-cases": "error",
@@ -1435,7 +1437,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
         "sonarjs/no-empty-collection": "error",
         "sonarjs/no-empty-group": "error",
         "sonarjs/no-empty-parameterized-test-dataset": "error",
-        "sonarjs/no-empty-test-file": "error",
+        "sonarjs/no-empty-test-file": "off",
         "sonarjs/no-empty-test-title": "error",
         "sonarjs/no-equals-in-for-termination": "error",
         "sonarjs/no-exclusive-tests": "error",
@@ -1864,6 +1866,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
         "sonarjs/jsx-no-leaked-render": "error",
         "sonarjs/label-position": "error",
         "sonarjs/link-with-target-blank": "error",
+        "sonarjs/links-identical-texts-different-targets": "error",
         "sonarjs/max-lines": "off",
         "sonarjs/max-lines-per-function": "off",
         "sonarjs/max-switch-cases": "error",
@@ -1903,7 +1906,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
         "sonarjs/no-empty-collection": "error",
         "sonarjs/no-empty-group": "error",
         "sonarjs/no-empty-parameterized-test-dataset": "error",
-        "sonarjs/no-empty-test-file": "error",
+        "sonarjs/no-empty-test-file": "off",
         "sonarjs/no-empty-test-title": "error",
         "sonarjs/no-equals-in-for-termination": "error",
         "sonarjs/no-exclusive-tests": "error",
@@ -2916,10 +2919,6 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
           "eslint-plugin-antfu"
         ],
         "rules": {
-          "@stylistic/array-bracket-spacing": [
-            "error",
-            "never"
-          ],
           "@stylistic/arrow-parens": [
             "error",
             "as-needed",
@@ -2967,10 +2966,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
               "enforceForClassMembers": true
             }
           ],
-          "@stylistic/dot-location": [
-            "error",
-            "property"
-          ],
+          "@stylistic/dot-location": "error",
           "@stylistic/eol-last": "error",
           "@stylistic/generator-star-spacing": [
             "error",
@@ -3097,6 +3093,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
               "exceptAfterSingleLine": true
             }
           ],
+          "@stylistic/list-style": "error",
           "@stylistic/max-statements-per-line": [
             "error",
             {
@@ -3173,10 +3170,6 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
           "@stylistic/no-tabs": "error",
           "@stylistic/no-trailing-spaces": "error",
           "@stylistic/no-whitespace-before-property": "error",
-          "@stylistic/object-curly-spacing": [
-            "error",
-            "always"
-          ],
           "@stylistic/operator-linebreak": [
             "error",
             "before"
@@ -3308,10 +3301,6 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
           "eslint-plugin-antfu"
         ],
         "rules": {
-          "@stylistic/array-bracket-spacing": [
-            "error",
-            "never"
-          ],
           "@stylistic/arrow-parens": [
             "error",
             "as-needed",
@@ -3359,10 +3348,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
               "enforceForClassMembers": true
             }
           ],
-          "@stylistic/dot-location": [
-            "error",
-            "property"
-          ],
+          "@stylistic/dot-location": "error",
           "@stylistic/eol-last": "error",
           "@stylistic/generator-star-spacing": [
             "error",
@@ -3489,6 +3475,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
               "exceptAfterSingleLine": true
             }
           ],
+          "@stylistic/list-style": "error",
           "@stylistic/max-statements-per-line": [
             "error",
             {
@@ -3565,10 +3552,6 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
           "@stylistic/no-tabs": "error",
           "@stylistic/no-trailing-spaces": "error",
           "@stylistic/no-whitespace-before-property": "error",
-          "@stylistic/object-curly-spacing": [
-            "error",
-            "always"
-          ],
           "@stylistic/operator-linebreak": [
             "error",
             "before"
@@ -3701,10 +3684,6 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
           "eslint-plugin-antfu"
         ],
         "rules": {
-          "@stylistic/array-bracket-spacing": [
-            "error",
-            "never"
-          ],
           "@stylistic/arrow-parens": [
             "error",
             "as-needed",
@@ -3752,10 +3731,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
               "enforceForClassMembers": true
             }
           ],
-          "@stylistic/dot-location": [
-            "error",
-            "property"
-          ],
+          "@stylistic/dot-location": "error",
           "@stylistic/eol-last": "error",
           "@stylistic/generator-star-spacing": [
             "error",
@@ -3823,6 +3799,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
               "exceptAfterSingleLine": true
             }
           ],
+          "@stylistic/list-style": "error",
           "@stylistic/max-statements-per-line": [
             "error",
             {
@@ -3899,10 +3876,6 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
           "@stylistic/no-tabs": "error",
           "@stylistic/no-trailing-spaces": "error",
           "@stylistic/no-whitespace-before-property": "error",
-          "@stylistic/object-curly-spacing": [
-            "error",
-            "always"
-          ],
           "@stylistic/operator-linebreak": [
             "error",
             "before"
@@ -4035,10 +4008,6 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
           "eslint-plugin-antfu"
         ],
         "rules": {
-          "@stylistic/array-bracket-spacing": [
-            "error",
-            "never"
-          ],
           "@stylistic/arrow-parens": [
             "error",
             "as-needed",
@@ -4086,10 +4055,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
               "enforceForClassMembers": true
             }
           ],
-          "@stylistic/dot-location": [
-            "error",
-            "property"
-          ],
+          "@stylistic/dot-location": "error",
           "@stylistic/eol-last": "error",
           "@stylistic/generator-star-spacing": [
             "error",
@@ -4157,6 +4123,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
               "exceptAfterSingleLine": true
             }
           ],
+          "@stylistic/list-style": "error",
           "@stylistic/max-statements-per-line": [
             "error",
             {
@@ -4233,10 +4200,6 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
           "@stylistic/no-tabs": "error",
           "@stylistic/no-trailing-spaces": "error",
           "@stylistic/no-whitespace-before-property": "error",
-          "@stylistic/object-curly-spacing": [
-            "error",
-            "always"
-          ],
           "@stylistic/operator-linebreak": [
             "error",
             "before"
@@ -4415,19 +4378,10 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
           }
         ],
         "rules": {
-          "@stylistic/array-bracket-newline": "off",
-          "@stylistic/array-bracket-spacing": "off",
-          "@stylistic/array-element-newline": "off",
           "@stylistic/exp-jsx-props-style": "error",
-          "@stylistic/exp-list-style": "error",
-          "@stylistic/function-call-argument-newline": "off",
-          "@stylistic/function-paren-newline": "off",
           "@stylistic/jsx-first-prop-new-line": "off",
           "@stylistic/jsx-function-call-newline": "off",
           "@stylistic/jsx-max-props-per-line": "off",
-          "@stylistic/object-curly-newline": "off",
-          "@stylistic/object-curly-spacing": "off",
-          "@stylistic/object-property-newline": "off",
           "antfu/consistent-list-newline": "off"
         }
       },
@@ -11498,7 +11452,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
               "eslint-unicorn/no-array-splice": "error",
               "eslint-unicorn/no-asterisk-prefix-in-documentation-comments": 0,
               "eslint-unicorn/no-async-iterator-callback": "error",
-              "eslint-unicorn/no-async-promise-finally": "error",
+              "eslint-unicorn/no-async-promise-finally": "off",
               "eslint-unicorn/no-barrel-files": "off",
               "eslint-unicorn/no-blob-to-file": "error",
               "eslint-unicorn/no-boolean-sort-comparator": "error",
@@ -11662,6 +11616,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
               "eslint-unicorn/prefer-object-destructuring-defaults": "error",
               "eslint-unicorn/prefer-object-iterable-methods": "error",
               "eslint-unicorn/prefer-observer-apis": "error",
+              "eslint-unicorn/prefer-options-parameter": "error",
               "eslint-unicorn/prefer-path2d": "error",
               "eslint-unicorn/prefer-private-class-fields": "error",
               "eslint-unicorn/prefer-promise-static-methods": "error",
@@ -11669,6 +11624,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
               "eslint-unicorn/prefer-promise-with-resolvers": "error",
               "eslint-unicorn/prefer-queue-microtask": "error",
               "eslint-unicorn/prefer-regexp-escape": "off",
+              "eslint-unicorn/prefer-regexp-exec": "error",
               "eslint-unicorn/prefer-scoped-selector": "error",
               "eslint-unicorn/prefer-set-methods": "error",
               "eslint-unicorn/prefer-short-arrow-method": "off",
@@ -11703,6 +11659,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
               "eslint-unicorn/require-frontmatter-fields": "off",
               "eslint-unicorn/require-passive-events": "error",
               "eslint-unicorn/require-proxy-trap-boolean-return": "error",
+              "eslint-unicorn/require-spread-parentheses": "error",
               "eslint-unicorn/require-text-decoder-streaming": "error",
               "eslint-unicorn/single-line-block-comment-style": "error",
               "eslint-unicorn/string-content": "off",

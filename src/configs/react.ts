@@ -22,7 +22,8 @@ const RemixPackages = [
 ];
 
 export async function react(
-  options: OptionsTypeScriptWithTypes & OptionsOverrides & OptionsFiles = {},
+  // eslint-disable-next-line unicorn/prefer-options-parameter -- Preserve the public call signature.
+  options: OptionsTypeScriptWithTypes & OptionsOverrides & OptionsFiles = {}, // oxlint-disable-line eslint-unicorn/prefer-options-parameter
   environment: { hasPackage: (name: string) => boolean } = {
     hasPackage: isPackageExists,
   },

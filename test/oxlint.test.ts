@@ -751,7 +751,7 @@ describe("oxlint config factory", () => {
     expect(config.rules?.["@stylistic/semi"]).toEqual(
       expect.arrayContaining(["error", "never"]),
     );
-    expect(hasEnabledRule(config, "@stylistic/exp-list-style")).toBe(true);
+    expect(hasEnabledRule(config, "@stylistic/list-style")).toBe(true);
     expect(config.rules?.["antfu/consistent-list-newline"]).toBe("off");
     expect(
       configuredRuleNames(config).some((rule) =>

@@ -1,11 +1,43 @@
-import type { StylisticConfig } from "../src/types";
+import { ESLint } from "eslint";
 import { describe, expect, it } from "vitest";
 import { ignores } from "../src/configs/ignores";
+import { jsonc } from "../src/configs/jsonc";
+import { sortPackageJson } from "../src/configs/sort";
 import { stylistic } from "../src/configs/stylistic";
 import { vue } from "../src/configs/vue";
 import { nirtamir2 } from "../src/factory";
+import type { StylisticConfig } from "../src/types";
 
 describe("compatible upstream options", () => {
+  it("sorts devEngines and its keys without changing runtime options", async () => {
+    const eslint = new ESLint({
+      fix: true,
+      overrideConfigFile: true,
+      overrideConfig: [...(await jsonc()), ...(await sortPackageJson())],
+    });
+    const runtime = { name: "node", version: ">=22" };
+    const [result] = await eslint.lintText(
+      JSON.stringify({
+        scripts: {},
+        devEngines: { packageManager: {}, runtime, libc: {}, os: {}, cpu: {} },
+        engines: {},
+      }),
+      { filePath: "package.json" },
+    );
+
+    expect(result.messages).toEqual([]);
+    const manifest = JSON.parse(result.output ?? "{}");
+    expect(Object.keys(manifest)).toEqual(["engines", "devEngines", "scripts"]);
+    expect(Object.keys(manifest.devEngines)).toEqual([
+      "cpu",
+      "os",
+      "libc",
+      "runtime",
+      "packageManager",
+    ]);
+    expect(manifest.devEngines.runtime).toEqual(runtime);
+  });
+
   it("keeps Perfectionist opt-in while allowing rule overrides", async () => {
     const defaultConfigs = await nirtamir2();
     expect(
