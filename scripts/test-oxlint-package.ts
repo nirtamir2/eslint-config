@@ -164,7 +164,7 @@ async function assertSolidRulesExistAtPeerMinimum(
           config.rules,
           ...(config.overrides ?? []).map((override) => override.rules),
         ])
-        .flatMap((rules) => Object.keys(rules ?? {}))
+        .flatMap((rules = {}) => Object.keys(rules))
         .filter((rule) => rule.startsWith("solid/")),
     ),
   ];

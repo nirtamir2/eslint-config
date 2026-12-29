@@ -53,6 +53,12 @@ describe("oxlint artifact generation", () => {
       "typescript/no-unsafe-class-instance-assignment",
     );
     expect(fragments).not.toContain("storybook/static-csf-properties");
+    expect(fragments).not.toContain(
+      "@tanstack/query/no-unfiltered-cache-subscribe",
+    );
+    expect(fragments).not.toContain(
+      "eslint-typescript/no-unused-destructure-type-properties",
+    );
     expect(fragments).not.toMatch(/[!+?*@]\(/u);
   });
 

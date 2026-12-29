@@ -532,7 +532,9 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
       "withNursery": true
     },
     "query": {
-      "adaptations": [],
+      "adaptations": [
+        "no-unfiltered-cache-subscribe is unavailable at the supported TanStack Query plugin minimum of 5.107.1."
+      ],
       "jsPlugins": true,
       "migratedRuleCount": 7,
       "skippedRules": {
@@ -545,7 +547,7 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
       "sources": [
         "query"
       ],
-      "status": "supported",
+      "status": "partial",
       "warnings": [],
       "withNursery": true
     },
@@ -1448,296 +1450,6 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
         "eslint-plugin-expect-type is omitted because it depends on unsupported TypeScript parser services."
       ],
       "jsPlugins": true,
-      "migratedRuleCount": 97,
-      "skippedRules": {
-        "js-plugins": [],
-        "not-implemented": [
-          "no-restricted-syntax"
-        ],
-        "nursery": [],
-        "type-aware": [
-          "@typescript-eslint/await-thenable",
-          "@typescript-eslint/consistent-return",
-          "@typescript-eslint/consistent-type-exports",
-          "@typescript-eslint/dot-notation",
-          "@typescript-eslint/no-array-delete",
-          "@typescript-eslint/no-base-to-string",
-          "@typescript-eslint/no-confusing-void-expression",
-          "@typescript-eslint/no-deprecated",
-          "@typescript-eslint/no-duplicate-type-constituents",
-          "@typescript-eslint/no-floating-promises",
-          "@typescript-eslint/no-for-in-array",
-          "@typescript-eslint/no-generated-empty-object-type",
-          "@typescript-eslint/no-implied-eval",
-          "@typescript-eslint/no-meaningless-void-operator",
-          "@typescript-eslint/no-misused-promises",
-          "@typescript-eslint/no-misused-spread",
-          "@typescript-eslint/no-mixed-enums",
-          "@typescript-eslint/no-redundant-type-constituents",
-          "@typescript-eslint/no-unnecessary-boolean-literal-compare",
-          "@typescript-eslint/no-unnecessary-condition",
-          "@typescript-eslint/no-unnecessary-qualifier",
-          "@typescript-eslint/no-unnecessary-template-expression",
-          "@typescript-eslint/no-unnecessary-type-arguments",
-          "@typescript-eslint/no-unnecessary-type-assertion",
-          "@typescript-eslint/no-unnecessary-type-conversion",
-          "@typescript-eslint/no-unnecessary-type-parameters",
-          "@typescript-eslint/no-unsafe-argument",
-          "@typescript-eslint/no-unsafe-assignment",
-          "@typescript-eslint/no-unsafe-call",
-          "@typescript-eslint/no-unsafe-enum-assignment",
-          "@typescript-eslint/no-unsafe-enum-comparison",
-          "@typescript-eslint/no-unsafe-member-access",
-          "@typescript-eslint/no-unsafe-return",
-          "@typescript-eslint/no-unsafe-type-assertion",
-          "@typescript-eslint/no-unsafe-unary-minus",
-          "@typescript-eslint/no-useless-default-assignment",
-          "@typescript-eslint/non-nullable-type-assertion-style",
-          "@typescript-eslint/only-throw-error",
-          "@typescript-eslint/prefer-find",
-          "@typescript-eslint/prefer-includes",
-          "@typescript-eslint/prefer-nullish-coalescing",
-          "@typescript-eslint/prefer-optional-chain",
-          "@typescript-eslint/prefer-promise-reject-errors",
-          "@typescript-eslint/prefer-readonly",
-          "@typescript-eslint/prefer-readonly-parameter-types",
-          "@typescript-eslint/prefer-reduce-type-parameter",
-          "@typescript-eslint/prefer-regexp-exec",
-          "@typescript-eslint/prefer-return-this-type",
-          "@typescript-eslint/prefer-string-starts-ends-with",
-          "@typescript-eslint/promise-function-async",
-          "@typescript-eslint/related-getter-setter-pairs",
-          "@typescript-eslint/require-array-sort-compare",
-          "@typescript-eslint/require-await",
-          "@typescript-eslint/restrict-plus-operands",
-          "@typescript-eslint/restrict-template-expressions",
-          "@typescript-eslint/return-await",
-          "@typescript-eslint/strict-boolean-expressions",
-          "@typescript-eslint/strict-void-return",
-          "@typescript-eslint/switch-exhaustiveness-check",
-          "@typescript-eslint/unbound-method",
-          "@typescript-eslint/use-unknown-in-catch-callback-variable"
-        ],
-        "unsupported": [
-          "dot-notation",
-          "no-invalid-this"
-        ]
-      },
-      "sources": [
-        "typescript"
-      ],
-      "status": "partial",
-      "warnings": [
-        "ignore list inside overrides is not supported"
-      ],
-      "withNursery": true
-    },
-    "typescript.app.standard.nonErasable": {
-      "adaptations": [
-        "eslint-plugin-expect-type is omitted because it depends on unsupported TypeScript parser services."
-      ],
-      "jsPlugins": true,
-      "migratedRuleCount": 92,
-      "skippedRules": {
-        "js-plugins": [],
-        "not-implemented": [
-          "no-restricted-syntax"
-        ],
-        "nursery": [],
-        "type-aware": [
-          "@typescript-eslint/await-thenable",
-          "@typescript-eslint/consistent-return",
-          "@typescript-eslint/consistent-type-exports",
-          "@typescript-eslint/dot-notation",
-          "@typescript-eslint/no-array-delete",
-          "@typescript-eslint/no-base-to-string",
-          "@typescript-eslint/no-confusing-void-expression",
-          "@typescript-eslint/no-deprecated",
-          "@typescript-eslint/no-duplicate-type-constituents",
-          "@typescript-eslint/no-floating-promises",
-          "@typescript-eslint/no-for-in-array",
-          "@typescript-eslint/no-generated-empty-object-type",
-          "@typescript-eslint/no-implied-eval",
-          "@typescript-eslint/no-meaningless-void-operator",
-          "@typescript-eslint/no-misused-promises",
-          "@typescript-eslint/no-misused-spread",
-          "@typescript-eslint/no-mixed-enums",
-          "@typescript-eslint/no-redundant-type-constituents",
-          "@typescript-eslint/no-unnecessary-boolean-literal-compare",
-          "@typescript-eslint/no-unnecessary-condition",
-          "@typescript-eslint/no-unnecessary-qualifier",
-          "@typescript-eslint/no-unnecessary-template-expression",
-          "@typescript-eslint/no-unnecessary-type-arguments",
-          "@typescript-eslint/no-unnecessary-type-assertion",
-          "@typescript-eslint/no-unnecessary-type-conversion",
-          "@typescript-eslint/no-unnecessary-type-parameters",
-          "@typescript-eslint/no-unsafe-argument",
-          "@typescript-eslint/no-unsafe-assignment",
-          "@typescript-eslint/no-unsafe-call",
-          "@typescript-eslint/no-unsafe-enum-assignment",
-          "@typescript-eslint/no-unsafe-enum-comparison",
-          "@typescript-eslint/no-unsafe-member-access",
-          "@typescript-eslint/no-unsafe-return",
-          "@typescript-eslint/no-unsafe-type-assertion",
-          "@typescript-eslint/no-unsafe-unary-minus",
-          "@typescript-eslint/no-useless-default-assignment",
-          "@typescript-eslint/non-nullable-type-assertion-style",
-          "@typescript-eslint/only-throw-error",
-          "@typescript-eslint/prefer-find",
-          "@typescript-eslint/prefer-includes",
-          "@typescript-eslint/prefer-nullish-coalescing",
-          "@typescript-eslint/prefer-optional-chain",
-          "@typescript-eslint/prefer-promise-reject-errors",
-          "@typescript-eslint/prefer-readonly",
-          "@typescript-eslint/prefer-readonly-parameter-types",
-          "@typescript-eslint/prefer-reduce-type-parameter",
-          "@typescript-eslint/prefer-regexp-exec",
-          "@typescript-eslint/prefer-return-this-type",
-          "@typescript-eslint/prefer-string-starts-ends-with",
-          "@typescript-eslint/promise-function-async",
-          "@typescript-eslint/related-getter-setter-pairs",
-          "@typescript-eslint/require-array-sort-compare",
-          "@typescript-eslint/require-await",
-          "@typescript-eslint/restrict-plus-operands",
-          "@typescript-eslint/restrict-template-expressions",
-          "@typescript-eslint/return-await",
-          "@typescript-eslint/strict-boolean-expressions",
-          "@typescript-eslint/strict-void-return",
-          "@typescript-eslint/switch-exhaustiveness-check",
-          "@typescript-eslint/unbound-method",
-          "@typescript-eslint/use-unknown-in-catch-callback-variable"
-        ],
-        "unsupported": [
-          "dot-notation",
-          "no-invalid-this"
-        ]
-      },
-      "sources": [
-        "typescript"
-      ],
-      "status": "partial",
-      "warnings": [
-        "ignore list inside overrides is not supported"
-      ],
-      "withNursery": true
-    },
-    "typescript.app.typeAware": {
-      "adaptations": [
-        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment.",
-        "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint."
-      ],
-      "jsPlugins": true,
-      "migratedRuleCount": 181,
-      "skippedRules": {
-        "js-plugins": [],
-        "not-implemented": [
-          "no-restricted-syntax"
-        ],
-        "nursery": [],
-        "type-aware": [],
-        "unsupported": [
-          "no-invalid-this",
-          "no-return-await"
-        ]
-      },
-      "sources": [
-        "typescript"
-      ],
-      "status": "partial",
-      "warnings": [
-        "ignore list inside overrides is not supported"
-      ],
-      "withNursery": true
-    },
-    "typescript.app.typeAware.customScope": {
-      "adaptations": [
-        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment.",
-        "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint."
-      ],
-      "jsPlugins": true,
-      "migratedRuleCount": 181,
-      "skippedRules": {
-        "js-plugins": [],
-        "not-implemented": [
-          "no-restricted-syntax"
-        ],
-        "nursery": [],
-        "type-aware": [],
-        "unsupported": [
-          "no-invalid-this",
-          "no-return-await"
-        ]
-      },
-      "sources": [
-        "typescript.typeAwareCustomScope"
-      ],
-      "status": "partial",
-      "warnings": [
-        "ignore list inside overrides is not supported"
-      ],
-      "withNursery": true
-    },
-    "typescript.app.typeAware.customScope.nonErasable": {
-      "adaptations": [
-        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment.",
-        "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint."
-      ],
-      "jsPlugins": true,
-      "migratedRuleCount": 176,
-      "skippedRules": {
-        "js-plugins": [],
-        "not-implemented": [
-          "no-restricted-syntax"
-        ],
-        "nursery": [],
-        "type-aware": [],
-        "unsupported": [
-          "no-invalid-this",
-          "no-return-await"
-        ]
-      },
-      "sources": [
-        "typescript.typeAwareCustomScope"
-      ],
-      "status": "partial",
-      "warnings": [
-        "ignore list inside overrides is not supported"
-      ],
-      "withNursery": true
-    },
-    "typescript.app.typeAware.nonErasable": {
-      "adaptations": [
-        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment.",
-        "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint."
-      ],
-      "jsPlugins": true,
-      "migratedRuleCount": 176,
-      "skippedRules": {
-        "js-plugins": [],
-        "not-implemented": [
-          "no-restricted-syntax"
-        ],
-        "nursery": [],
-        "type-aware": [],
-        "unsupported": [
-          "no-invalid-this",
-          "no-return-await"
-        ]
-      },
-      "sources": [
-        "typescript"
-      ],
-      "status": "partial",
-      "warnings": [
-        "ignore list inside overrides is not supported"
-      ],
-      "withNursery": true
-    },
-    "typescript.lib.standard": {
-      "adaptations": [
-        "eslint-plugin-expect-type is omitted because it depends on unsupported TypeScript parser services."
-      ],
-      "jsPlugins": true,
       "migratedRuleCount": 98,
       "skippedRules": {
         "js-plugins": [],
@@ -1817,12 +1529,10 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
         "typescript"
       ],
       "status": "partial",
-      "warnings": [
-        "ignore list inside overrides is not supported"
-      ],
+      "warnings": [],
       "withNursery": true
     },
-    "typescript.lib.standard.nonErasable": {
+    "typescript.app.standard.nonErasable": {
       "adaptations": [
         "eslint-plugin-expect-type is omitted because it depends on unsupported TypeScript parser services."
       ],
@@ -1906,14 +1616,290 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
         "typescript"
       ],
       "status": "partial",
-      "warnings": [
-        "ignore list inside overrides is not supported"
+      "warnings": [],
+      "withNursery": true
+    },
+    "typescript.app.typeAware": {
+      "adaptations": [
+        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment. The JS fallback for no-unused-destructure-type-properties requires TypeScript parser services.",
+        "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint."
       ],
+      "jsPlugins": true,
+      "migratedRuleCount": 181,
+      "skippedRules": {
+        "js-plugins": [],
+        "not-implemented": [
+          "no-restricted-syntax"
+        ],
+        "nursery": [],
+        "type-aware": [],
+        "unsupported": [
+          "no-invalid-this",
+          "no-return-await"
+        ]
+      },
+      "sources": [
+        "typescript"
+      ],
+      "status": "partial",
+      "warnings": [],
+      "withNursery": true
+    },
+    "typescript.app.typeAware.customScope": {
+      "adaptations": [
+        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment. The JS fallback for no-unused-destructure-type-properties requires TypeScript parser services.",
+        "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint."
+      ],
+      "jsPlugins": true,
+      "migratedRuleCount": 181,
+      "skippedRules": {
+        "js-plugins": [],
+        "not-implemented": [
+          "no-restricted-syntax"
+        ],
+        "nursery": [],
+        "type-aware": [],
+        "unsupported": [
+          "no-invalid-this",
+          "no-return-await"
+        ]
+      },
+      "sources": [
+        "typescript.typeAwareCustomScope"
+      ],
+      "status": "partial",
+      "warnings": [],
+      "withNursery": true
+    },
+    "typescript.app.typeAware.customScope.nonErasable": {
+      "adaptations": [
+        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment. The JS fallback for no-unused-destructure-type-properties requires TypeScript parser services.",
+        "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint."
+      ],
+      "jsPlugins": true,
+      "migratedRuleCount": 176,
+      "skippedRules": {
+        "js-plugins": [],
+        "not-implemented": [
+          "no-restricted-syntax"
+        ],
+        "nursery": [],
+        "type-aware": [],
+        "unsupported": [
+          "no-invalid-this",
+          "no-return-await"
+        ]
+      },
+      "sources": [
+        "typescript.typeAwareCustomScope"
+      ],
+      "status": "partial",
+      "warnings": [],
+      "withNursery": true
+    },
+    "typescript.app.typeAware.nonErasable": {
+      "adaptations": [
+        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment. The JS fallback for no-unused-destructure-type-properties requires TypeScript parser services.",
+        "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint."
+      ],
+      "jsPlugins": true,
+      "migratedRuleCount": 176,
+      "skippedRules": {
+        "js-plugins": [],
+        "not-implemented": [
+          "no-restricted-syntax"
+        ],
+        "nursery": [],
+        "type-aware": [],
+        "unsupported": [
+          "no-invalid-this",
+          "no-return-await"
+        ]
+      },
+      "sources": [
+        "typescript"
+      ],
+      "status": "partial",
+      "warnings": [],
+      "withNursery": true
+    },
+    "typescript.lib.standard": {
+      "adaptations": [
+        "eslint-plugin-expect-type is omitted because it depends on unsupported TypeScript parser services."
+      ],
+      "jsPlugins": true,
+      "migratedRuleCount": 99,
+      "skippedRules": {
+        "js-plugins": [],
+        "not-implemented": [
+          "no-restricted-syntax"
+        ],
+        "nursery": [],
+        "type-aware": [
+          "@typescript-eslint/await-thenable",
+          "@typescript-eslint/consistent-return",
+          "@typescript-eslint/consistent-type-exports",
+          "@typescript-eslint/dot-notation",
+          "@typescript-eslint/no-array-delete",
+          "@typescript-eslint/no-base-to-string",
+          "@typescript-eslint/no-confusing-void-expression",
+          "@typescript-eslint/no-deprecated",
+          "@typescript-eslint/no-duplicate-type-constituents",
+          "@typescript-eslint/no-floating-promises",
+          "@typescript-eslint/no-for-in-array",
+          "@typescript-eslint/no-generated-empty-object-type",
+          "@typescript-eslint/no-implied-eval",
+          "@typescript-eslint/no-meaningless-void-operator",
+          "@typescript-eslint/no-misused-promises",
+          "@typescript-eslint/no-misused-spread",
+          "@typescript-eslint/no-mixed-enums",
+          "@typescript-eslint/no-redundant-type-constituents",
+          "@typescript-eslint/no-unnecessary-boolean-literal-compare",
+          "@typescript-eslint/no-unnecessary-condition",
+          "@typescript-eslint/no-unnecessary-qualifier",
+          "@typescript-eslint/no-unnecessary-template-expression",
+          "@typescript-eslint/no-unnecessary-type-arguments",
+          "@typescript-eslint/no-unnecessary-type-assertion",
+          "@typescript-eslint/no-unnecessary-type-conversion",
+          "@typescript-eslint/no-unnecessary-type-parameters",
+          "@typescript-eslint/no-unsafe-argument",
+          "@typescript-eslint/no-unsafe-assignment",
+          "@typescript-eslint/no-unsafe-call",
+          "@typescript-eslint/no-unsafe-enum-assignment",
+          "@typescript-eslint/no-unsafe-enum-comparison",
+          "@typescript-eslint/no-unsafe-member-access",
+          "@typescript-eslint/no-unsafe-return",
+          "@typescript-eslint/no-unsafe-type-assertion",
+          "@typescript-eslint/no-unsafe-unary-minus",
+          "@typescript-eslint/no-useless-default-assignment",
+          "@typescript-eslint/non-nullable-type-assertion-style",
+          "@typescript-eslint/only-throw-error",
+          "@typescript-eslint/prefer-find",
+          "@typescript-eslint/prefer-includes",
+          "@typescript-eslint/prefer-nullish-coalescing",
+          "@typescript-eslint/prefer-optional-chain",
+          "@typescript-eslint/prefer-promise-reject-errors",
+          "@typescript-eslint/prefer-readonly",
+          "@typescript-eslint/prefer-readonly-parameter-types",
+          "@typescript-eslint/prefer-reduce-type-parameter",
+          "@typescript-eslint/prefer-regexp-exec",
+          "@typescript-eslint/prefer-return-this-type",
+          "@typescript-eslint/prefer-string-starts-ends-with",
+          "@typescript-eslint/promise-function-async",
+          "@typescript-eslint/related-getter-setter-pairs",
+          "@typescript-eslint/require-array-sort-compare",
+          "@typescript-eslint/require-await",
+          "@typescript-eslint/restrict-plus-operands",
+          "@typescript-eslint/restrict-template-expressions",
+          "@typescript-eslint/return-await",
+          "@typescript-eslint/strict-boolean-expressions",
+          "@typescript-eslint/strict-void-return",
+          "@typescript-eslint/switch-exhaustiveness-check",
+          "@typescript-eslint/unbound-method",
+          "@typescript-eslint/use-unknown-in-catch-callback-variable"
+        ],
+        "unsupported": [
+          "dot-notation",
+          "no-invalid-this"
+        ]
+      },
+      "sources": [
+        "typescript"
+      ],
+      "status": "partial",
+      "warnings": [],
+      "withNursery": true
+    },
+    "typescript.lib.standard.nonErasable": {
+      "adaptations": [
+        "eslint-plugin-expect-type is omitted because it depends on unsupported TypeScript parser services."
+      ],
+      "jsPlugins": true,
+      "migratedRuleCount": 94,
+      "skippedRules": {
+        "js-plugins": [],
+        "not-implemented": [
+          "no-restricted-syntax"
+        ],
+        "nursery": [],
+        "type-aware": [
+          "@typescript-eslint/await-thenable",
+          "@typescript-eslint/consistent-return",
+          "@typescript-eslint/consistent-type-exports",
+          "@typescript-eslint/dot-notation",
+          "@typescript-eslint/no-array-delete",
+          "@typescript-eslint/no-base-to-string",
+          "@typescript-eslint/no-confusing-void-expression",
+          "@typescript-eslint/no-deprecated",
+          "@typescript-eslint/no-duplicate-type-constituents",
+          "@typescript-eslint/no-floating-promises",
+          "@typescript-eslint/no-for-in-array",
+          "@typescript-eslint/no-generated-empty-object-type",
+          "@typescript-eslint/no-implied-eval",
+          "@typescript-eslint/no-meaningless-void-operator",
+          "@typescript-eslint/no-misused-promises",
+          "@typescript-eslint/no-misused-spread",
+          "@typescript-eslint/no-mixed-enums",
+          "@typescript-eslint/no-redundant-type-constituents",
+          "@typescript-eslint/no-unnecessary-boolean-literal-compare",
+          "@typescript-eslint/no-unnecessary-condition",
+          "@typescript-eslint/no-unnecessary-qualifier",
+          "@typescript-eslint/no-unnecessary-template-expression",
+          "@typescript-eslint/no-unnecessary-type-arguments",
+          "@typescript-eslint/no-unnecessary-type-assertion",
+          "@typescript-eslint/no-unnecessary-type-conversion",
+          "@typescript-eslint/no-unnecessary-type-parameters",
+          "@typescript-eslint/no-unsafe-argument",
+          "@typescript-eslint/no-unsafe-assignment",
+          "@typescript-eslint/no-unsafe-call",
+          "@typescript-eslint/no-unsafe-enum-assignment",
+          "@typescript-eslint/no-unsafe-enum-comparison",
+          "@typescript-eslint/no-unsafe-member-access",
+          "@typescript-eslint/no-unsafe-return",
+          "@typescript-eslint/no-unsafe-type-assertion",
+          "@typescript-eslint/no-unsafe-unary-minus",
+          "@typescript-eslint/no-useless-default-assignment",
+          "@typescript-eslint/non-nullable-type-assertion-style",
+          "@typescript-eslint/only-throw-error",
+          "@typescript-eslint/prefer-find",
+          "@typescript-eslint/prefer-includes",
+          "@typescript-eslint/prefer-nullish-coalescing",
+          "@typescript-eslint/prefer-optional-chain",
+          "@typescript-eslint/prefer-promise-reject-errors",
+          "@typescript-eslint/prefer-readonly",
+          "@typescript-eslint/prefer-readonly-parameter-types",
+          "@typescript-eslint/prefer-reduce-type-parameter",
+          "@typescript-eslint/prefer-regexp-exec",
+          "@typescript-eslint/prefer-return-this-type",
+          "@typescript-eslint/prefer-string-starts-ends-with",
+          "@typescript-eslint/promise-function-async",
+          "@typescript-eslint/related-getter-setter-pairs",
+          "@typescript-eslint/require-array-sort-compare",
+          "@typescript-eslint/require-await",
+          "@typescript-eslint/restrict-plus-operands",
+          "@typescript-eslint/restrict-template-expressions",
+          "@typescript-eslint/return-await",
+          "@typescript-eslint/strict-boolean-expressions",
+          "@typescript-eslint/strict-void-return",
+          "@typescript-eslint/switch-exhaustiveness-check",
+          "@typescript-eslint/unbound-method",
+          "@typescript-eslint/use-unknown-in-catch-callback-variable"
+        ],
+        "unsupported": [
+          "dot-notation",
+          "no-invalid-this"
+        ]
+      },
+      "sources": [
+        "typescript"
+      ],
+      "status": "partial",
+      "warnings": [],
       "withNursery": true
     },
     "typescript.lib.typeAware": {
       "adaptations": [
-        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment.",
+        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment. The JS fallback for no-unused-destructure-type-properties requires TypeScript parser services.",
         "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint."
       ],
       "jsPlugins": true,
@@ -1934,14 +1920,12 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
         "typescript"
       ],
       "status": "partial",
-      "warnings": [
-        "ignore list inside overrides is not supported"
-      ],
+      "warnings": [],
       "withNursery": true
     },
     "typescript.lib.typeAware.customScope": {
       "adaptations": [
-        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment.",
+        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment. The JS fallback for no-unused-destructure-type-properties requires TypeScript parser services.",
         "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint."
       ],
       "jsPlugins": true,
@@ -1962,14 +1946,12 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
         "typescript.typeAwareCustomScope"
       ],
       "status": "partial",
-      "warnings": [
-        "ignore list inside overrides is not supported"
-      ],
+      "warnings": [],
       "withNursery": true
     },
     "typescript.lib.typeAware.customScope.nonErasable": {
       "adaptations": [
-        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment.",
+        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment. The JS fallback for no-unused-destructure-type-properties requires TypeScript parser services.",
         "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint."
       ],
       "jsPlugins": true,
@@ -1990,14 +1972,12 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
         "typescript.typeAwareCustomScope"
       ],
       "status": "partial",
-      "warnings": [
-        "ignore list inside overrides is not supported"
-      ],
+      "warnings": [],
       "withNursery": true
     },
     "typescript.lib.typeAware.nonErasable": {
       "adaptations": [
-        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment.",
+        "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment. The JS fallback for no-unused-destructure-type-properties requires TypeScript parser services.",
         "eslint-plugin-expect-type and eslint-plugin-sort-destructure-keys-typescript are omitted because JavaScript plugins cannot access TypeScript parser services in Oxlint."
       ],
       "jsPlugins": true,
@@ -2018,15 +1998,13 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
         "typescript"
       ],
       "status": "partial",
-      "warnings": [
-        "ignore list inside overrides is not supported"
-      ],
+      "warnings": [],
       "withNursery": true
     },
     "unicorn.allRecommended": {
       "adaptations": [],
       "jsPlugins": true,
-      "migratedRuleCount": 382,
+      "migratedRuleCount": 389,
       "skippedRules": {
         "js-plugins": [],
         "not-implemented": [],
@@ -2585,7 +2563,7 @@ export const oxlintCompatibilityReport: OxlintCompatibilityReport = {
     }
   },
   "versions": {
-    "migrate": "1.97.0",
-    "oxlint": "1.97.0"
+    "migrate": "1.100.0",
+    "oxlint": "1.100.0"
   }
 };
