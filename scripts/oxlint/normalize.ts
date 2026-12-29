@@ -293,7 +293,7 @@ function normalizeDisabledRuleArrays(config: OxlintConfig): OxlintConfig {
       overrides: config.overrides.map((override) => ({
         ...override,
         ...(override.rules != null && {
-          rules: normalizeRules(override.rules as Record<string, unknown>),
+          rules: normalizeRules(override.rules),
         }),
       })),
     }),

@@ -1,9 +1,12 @@
 ---
+import src from "./avatar.svg";
+
 const isJsx = true;
 const content = "hi!";
 ---
 
 <article>
+  <img {src} alt="" />
   <div>{content}</div>
   <div>
     {isJsx && <h1>{content}</h1>}

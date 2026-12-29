@@ -1,5 +1,8 @@
 name: Publish Any Commit
-on: [push, pull_request]
+on:
+  push:
+    branches: ["**"]
+  pull_request:
 
 jobs:
   build:
@@ -30,4 +33,6 @@ jobs:
       - name: Test packed Oxlint entry
         run: pnpm test:oxlint-package
 
-      - run: pnpm exec pkg-pr-new publish --pnpm
+      # Same-repository PRs already publish the identical commit on push.
+      - if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+        run: pnpm exec pkg-pr-new publish --pnpm

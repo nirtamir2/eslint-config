@@ -746,9 +746,10 @@ function selectI18nJavaScriptSource(
 }
 
 const typeScriptPeerLimitation =
-  "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment.";
-const newerTypeScriptRules = new Set([
+  "Oxlint 1.93 lacks typescript/no-unsafe-class-instance-assignment. The JS fallback for no-unused-destructure-type-properties requires TypeScript parser services.";
+const incompatibleTypeScriptRules = new Set([
   "@typescript-eslint/no-unsafe-class-instance-assignment",
+  "@typescript-eslint/no-unused-destructure-type-properties",
 ]);
 
 async function generateTypeScriptVariant(options: {
@@ -786,7 +787,7 @@ async function generateTypeScriptVariant(options: {
     defaultRuleFiles: [GLOB_TS, GLOB_TSX],
     jsPlugins: true,
     source: omitSourcePlugins(
-      omitSourceRules(source, newerTypeScriptRules),
+      omitSourceRules(source, incompatibleTypeScriptRules),
       incompatiblePlugins,
     ),
     sourceName: "typescript",
@@ -824,10 +825,10 @@ async function generateTypeAwareCustomScopeVariant(options: {
     ],
     defaultRuleFiles: [GLOB_TS, GLOB_TSX],
     jsPlugins: true,
-    source: omitSourcePlugins(omitSourceRules(source, newerTypeScriptRules), [
-      "expect-type",
-      "eslint-plugin-sort-destructure-keys-typescript",
-    ]),
+    source: omitSourcePlugins(
+      omitSourceRules(source, incompatibleTypeScriptRules),
+      ["expect-type", "eslint-plugin-sort-destructure-keys-typescript"],
+    ),
     sourceName: "typescript.typeAwareCustomScope",
     typeAware: true,
   });
@@ -1073,7 +1074,20 @@ async function generateData(): Promise<GeneratedData> {
     ["perfectionist", await perfectionist()],
   ]);
   variants.perfectionist = perfectionistFragment.compatibility;
-  const queryFragment = await generateRootVariant([["query", await query()]]);
+  const queryFragment = await generateRootVariant([
+    [
+      "query",
+      omitSourceRules(
+        await query(),
+        new Set(["@tanstack/query/no-unfiltered-cache-subscribe"]),
+      ),
+      {
+        adaptations: [
+          "no-unfiltered-cache-subscribe is unavailable at the supported TanStack Query plugin minimum of 5.107.1.",
+        ],
+      },
+    ],
+  ]);
   variants.query = queryFragment.compatibility;
   const angularTypeScript = await generateFragment({
     adaptations: [

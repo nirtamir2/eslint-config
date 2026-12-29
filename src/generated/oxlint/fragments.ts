@@ -6598,6 +6598,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
                 "eslint-typescript/member-ordering": "error",
                 "eslint-typescript/naming-convention": "off",
                 "eslint-typescript/no-invalid-this": "error",
+                "eslint-typescript/no-unsafe-operand": "off",
                 "eslint-typescript/prefer-destructuring": "off"
               }
             }
@@ -6874,6 +6875,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
                 "eslint-typescript/member-ordering": "error",
                 "eslint-typescript/naming-convention": "off",
                 "eslint-typescript/no-invalid-this": "error",
+                "eslint-typescript/no-unsafe-operand": "off",
                 "eslint-typescript/prefer-destructuring": "off"
               }
             }
@@ -9052,6 +9054,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
                 "eslint-typescript/member-ordering": "error",
                 "eslint-typescript/naming-convention": "off",
                 "eslint-typescript/no-invalid-this": "error",
+                "eslint-typescript/no-unsafe-operand": "off",
                 "eslint-typescript/prefer-destructuring": "off"
               }
             }
@@ -9336,6 +9339,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
                 "eslint-typescript/member-ordering": "error",
                 "eslint-typescript/naming-convention": "off",
                 "eslint-typescript/no-invalid-this": "error",
+                "eslint-typescript/no-unsafe-operand": "off",
                 "eslint-typescript/prefer-destructuring": "off"
               }
             }
@@ -11445,6 +11449,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
               "eslint-unicorn/logical-assignment-operators": "error",
               "eslint-unicorn/name-replacements": 0,
               "eslint-unicorn/no-accidental-bitwise-operator": "error",
+              "eslint-unicorn/no-adjacent-block-comments": "error",
               "eslint-unicorn/no-array-concat-in-loop": "error",
               "eslint-unicorn/no-array-from-fill": "error",
               "eslint-unicorn/no-array-front-mutation": "off",
@@ -11458,6 +11463,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
               "eslint-unicorn/no-boolean-sort-comparator": "error",
               "eslint-unicorn/no-break-in-nested-loop": "error",
               "eslint-unicorn/no-canvas-to-image": "error",
+              "eslint-unicorn/no-caught-error-message-rewrite": "off",
               "eslint-unicorn/no-chained-comparison": "error",
               "eslint-unicorn/no-collection-bracket-access": "error",
               "eslint-unicorn/no-computed-property-existence-check": "error",
@@ -11501,6 +11507,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
               "eslint-unicorn/no-leading-empty-lines": "error",
               "eslint-unicorn/no-loop-iterable-mutation": "error",
               "eslint-unicorn/no-loss-of-precision": "off",
+              "eslint-unicorn/no-magic-escape-sequences": "error",
               "eslint-unicorn/no-manually-wrapped-comments": "off",
               "eslint-unicorn/no-mismatched-map-key": "error",
               "eslint-unicorn/no-misrefactored-assignment": "error",
@@ -11524,6 +11531,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
               "eslint-unicorn/no-top-level-assignment-in-function": "error",
               "eslint-unicorn/no-top-level-side-effects": "error",
               "eslint-unicorn/no-transition-all": "error",
+              "eslint-unicorn/no-two-element-array-literal-loop": "off",
               "eslint-unicorn/no-uncalled-method": "error",
               "eslint-unicorn/no-undeclared-class-members": "error",
               "eslint-unicorn/no-unnecessary-array-flat-map": "error",
@@ -11608,9 +11616,11 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
               "eslint-unicorn/prefer-literal-ascii": "error",
               "eslint-unicorn/prefer-location-assign": "error",
               "eslint-unicorn/prefer-map-from-entries": "error",
+              "eslint-unicorn/prefer-map-get": "error",
               "eslint-unicorn/prefer-math-abs": "error",
               "eslint-unicorn/prefer-math-constants": "error",
               "eslint-unicorn/prefer-minimal-ternary": "error",
+              "eslint-unicorn/prefer-named-character-references": "error",
               "eslint-unicorn/prefer-number-is-safe-integer": "error",
               "eslint-unicorn/prefer-object-define-properties": "error",
               "eslint-unicorn/prefer-object-destructuring-defaults": "error",
@@ -11637,6 +11647,7 @@ export const generatedOxlintFragments: GeneratedOxlintFragments = {
               "eslint-unicorn/prefer-single-replace": "error",
               "eslint-unicorn/prefer-smaller-scope": "error",
               "eslint-unicorn/prefer-split-limit": "error",
+              "eslint-unicorn/prefer-string-coercion": "error",
               "eslint-unicorn/prefer-string-match-all": "error",
               "eslint-unicorn/prefer-string-pad-start-end": "error",
               "eslint-unicorn/prefer-string-repeat": "error",

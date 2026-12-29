@@ -9,8 +9,7 @@ export function HelloWorld({
   }
 
   // TODO: Don't use random in render
-  const num = Math.floor(Math.random() * 1e7)
-    .toString()
+  const num = String(Math.floor(Math.random() * 1e7))
     .replaceAll(/\.\d+/g, "");
 
   return (
